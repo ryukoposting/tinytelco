@@ -12,12 +12,11 @@
 #include <limits.h>
 #include "arm_acle.h"
 
+
 /* configure conversion timer */
 #define DTMF_TIMER_PERIOD           39999
-
 // #define DTMF_TIMER_PRESCALER        539                 // 5 Hz
 // #define DTMF_TIMER_PRESCALER        269                 // 10 Hz
-// #define DTMF_TIMER_PRESCALER        53                  // 50 Hz
 #define DTMF_TIMER_PRESCALER        44                  // 60 Hz
 
 /* configure ADCs */
@@ -45,7 +44,6 @@
 #else
 #error Invalid N_ADC_SAMPLE_CYCLES
 #endif
-
 
 #if ADC_BITS == 12
 #define ADC_RESOLUTION              ADC_RESOLUTION_12B
@@ -142,12 +140,6 @@ void TIM1_CC_IRQHandler(void)
             START_CONVERSION, 1, eSetValueWithOverwrite, NULL);
     }
 }
-
-// void ADC_IRQHandler(void)
-// {
-//     assert(current_conversion != NULL);
-//     HAL_ADC_IRQHandler(&current_conversion->adc);
-// }
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
 {
@@ -259,8 +251,7 @@ static void dtmf_hw_thread(void *unused)
     UNUSED(unused);
 
     uint32_t const max_capture_rate = roundf(
-        (float)dtmf_platform_get_sample_rate() / (float)N_ADC_SAMPLES
-    );
+        (float)dtmf_platform_get_sample_rate() / (float)N_ADC_SAMPLES);
     // make sure we can actually capture the desired number of samples in the
     // requested time period
     assert(max_capture_rate > dtmf_platform_get_capture_rate());
@@ -397,8 +388,10 @@ void dtmf_platform_init()
     HAL_NVIC_EnableIRQ(TIM1_CC_IRQn);
     HAL_NVIC_SetPriority(DMA2_Stream0_IRQn, 9, 0);
     HAL_NVIC_EnableIRQ(DMA2_Stream0_IRQn);
+#if N_DTMF_DECODERS >= 2
     HAL_NVIC_SetPriority(DMA2_Stream3_IRQn, 9, 0);
     HAL_NVIC_EnableIRQ(DMA2_Stream3_IRQn);
+#endif
 
     HAL_TIM_PWM_Start_IT(&dtmf_hw_timer, TIM_CHANNEL_1);
 
