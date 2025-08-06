@@ -219,14 +219,6 @@ uint32_t tonegen_platform_get_clock_frequency()
     }
     return memo;
 }
-// uint32_t tonegen_platform_get_clock_frequency()
-// {
-//     static uint32_t memo = 0;
-//     if (memo == 0) {
-//         memo = HAL_RCC_GetPCLK1Freq() * 2 / (TIMER_PRESCALER + 1) / (TIMER_PERIOD + 1);
-//     }
-//     return memo;
-// }
 
 void tonegen_platform_set_tone(struct tone_generator *tg)
 {

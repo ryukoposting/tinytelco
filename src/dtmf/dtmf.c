@@ -5,6 +5,11 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <limits.h>
+#include <string.h>
+
+
+#define PRESS_THRESHOLD_MSEC        80
+#define RELEASE_THRESHOLD_MSEC      40
 
 
 struct dtmf_sample_vec {
@@ -15,7 +20,8 @@ struct dtmf_sample_vec {
     float values[N_DTMF_SAMPLES];
 };
 
-
+static int dtmf_press_threshold_msec = 1;
+static int dtmf_release_threshold_msec = 1;
 struct dtmf_decoder dtmf_decoders[N_DTMF_DECODERS];
 static struct dtmf_sample_vec dtmf_sample_vecs[N_DTMF_DECODERS] = {};
 static StaticTask_t dtmf_thread_task;
@@ -29,9 +35,8 @@ static struct {
 } kfft;
 
 
-static void prepare_fft();
-static int detect_digit(FFT const *fft, size_t const *bins, size_t chan,
-    char *digit);
+static void dtmf_prepare_fft();
+static void dtmf_push_digit(int digit, struct dtmf_decoder *dtmf);
 static void dtmf_thread(void *);
 
 
@@ -58,6 +63,14 @@ void dtmf_init(void)
     );
 }
 
+void dtmf_reset(struct dtmf_decoder *dtmf)
+{
+    dtmf->n_digits = 0;
+#ifndef NDEBUG
+    memset(dtmf->digits, 0, sizeof(dtmf->digits));
+#endif
+}
+
 int dtmf_begin_vector_write(int n, TickType_t wait, float **vector)
 {
     assert(n >= 0 && n < N_DTMF_DECODERS);
@@ -77,7 +90,36 @@ void dtmf_end_vector_write(int n)
     xSemaphoreGive(dtmf_sample_vecs[n].read);
 }
 
-static void prepare_fft()
+static void dtmf_push_digit(int digit, struct dtmf_decoder *dtmf)
+{
+    if (digit != dtmf->pressed) {
+        dtmf->pressed = digit;
+        dtmf->debounce = 1;
+    } else {
+        dtmf->debounce += 1;
+    }
+
+    int threshold = digit
+        ? dtmf_release_threshold_msec
+        : dtmf_press_threshold_msec;
+
+    if (dtmf->debounce != threshold) {
+        return;
+    } else if (!digit) {
+        dtmf->space = true;
+        return;
+    } else if (!dtmf->space) {
+        return;
+    }
+
+    dtmf->space = false;
+
+    dtmf->digits[dtmf->n_digits % ARRAY_LEN(dtmf->digits)] = digit;
+
+    ++dtmf->n_digits;
+}
+
+static void dtmf_prepare_fft()
 {
     static_assert(FFT_POINT == N_DTMF_SAMPLES);
     fft_BlockPerStage(kfft.blocks);
@@ -95,7 +137,15 @@ static void dtmf_thread(void *unused)
     static Complex data_complex[FFT_POINT];
     static FFT fft[FFT_POINT_2];
 
-    prepare_fft();
+    dtmf_prepare_fft();
+
+    dtmf_press_threshold_msec =
+        dtmf_platform_get_capture_rate() * PRESS_THRESHOLD_MSEC / 1000;
+    dtmf_release_threshold_msec =
+        dtmf_platform_get_capture_rate() * RELEASE_THRESHOLD_MSEC / 1000;
+
+    assert(dtmf_press_threshold_msec > 0);
+    assert(dtmf_release_threshold_msec > 0);
 
     float const fft_step =
         (float)dtmf_platform_get_sample_rate() / (float)N_DTMF_SAMPLES;
@@ -147,9 +197,8 @@ static void dtmf_thread(void *unused)
         fft_ComplexToMagnPhase(data_complex, fft, 1);
         fft_ComplexTodB(data_complex, fft);
 
-        char digit;
-        if (detect_digit(fft, bins, chan, &digit)) {
-            fprintf(stderr, "%u: %c\r\n", chan, digit);
-        }
+        char digit = '\0';
+        dtmf_detect_digit(fft, bins, &digit);
+        dtmf_push_digit(digit, &dtmf_decoders[chan]);
     }
 }

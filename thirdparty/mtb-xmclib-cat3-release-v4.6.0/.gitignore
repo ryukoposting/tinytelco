@@ -1,0 +1,7 @@
+CMSIS/Infineon/*
+!CMSIS/Infineon/COMPONENT_XMC4700
+utils/
+XMCLib/doc
+version.xml
+.cyignore
+props.json

@@ -3,8 +3,10 @@
 #include "utils/os.h"
 #include <stdint.h>
 #include <errno.h>
+#include <stdbool.h>
 
 #define N_DTMF_SAMPLES          256
+#define N_DTMF_DIGITS           20
 
 #if defined(XMC4700_RELAX)
 #error Not yet implemented
@@ -15,11 +17,13 @@
 #endif
 
 
-
-
 struct dtmf_decoder {
-    uint32_t decoded_number;
     struct dtmf_decoder_hw hw;
+    char digits[N_DTMF_DIGITS];
+    char pressed;
+    int debounce;
+    bool space;
+    size_t n_digits;
 };
 
 
@@ -27,6 +31,7 @@ extern struct dtmf_decoder dtmf_decoders[N_DTMF_DECODERS];
 
 
 void dtmf_init(void);
+void dtmf_reset(struct dtmf_decoder *dtmf);
 
 /* used by platform impl */
 int dtmf_begin_vector_write(int n, TickType_t wait, float **vector);

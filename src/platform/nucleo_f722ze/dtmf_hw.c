@@ -15,18 +15,15 @@
 /* configure conversion timer */
 #define DTMF_TIMER_PERIOD           39999
 
-// #define DTMF_TIMER_PRESCALER        2699
-// #define DTMF_TIMER_PRESCALER        1079
-
-#define DTMF_TIMER_PRESCALER        539                 // 5 Hz
+// #define DTMF_TIMER_PRESCALER        539                 // 5 Hz
 // #define DTMF_TIMER_PRESCALER        269                 // 10 Hz
-// #define DTMF_TIMER_PRESCALER        215
-// #define DTMF_TIMER_PRESCALER        107
+// #define DTMF_TIMER_PRESCALER        53                  // 50 Hz
+#define DTMF_TIMER_PRESCALER        44                  // 60 Hz
 
 /* configure ADCs */
 #define N_ADC_SAMPLE_CYCLES         480
 #define ADC_BITS                    12
-#define ADC_PRESCALER               8
+#define ADC_PRESCALER               6
 
 
 #if N_ADC_SAMPLE_CYCLES == 3

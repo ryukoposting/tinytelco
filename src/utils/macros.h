@@ -16,18 +16,16 @@
 #define ARRAY_LEN(X_) (sizeof(X_) / sizeof(X_[0]))
 #endif
 
-
-// replace other versions of DIV_ROUND_CLOSEST, many don't handle negative
-// divisors correctly
-#ifdef DIV_ROUND_CLOSEST
-#undef DIV_ROUND_CLOSEST
-#endif
-
-#define UDIV_ROUND_CLOSEST(n_, d_) (\
-    (((n_) + (d_)/2)/(d_)))
-
+#ifndef DIV_ROUND_CLOSEST
 #define DIV_ROUND_CLOSEST(n_, d_) (\
     (((n_) < 0) == ((d_) < 0)) ? (((n_) + (d_)/2)/(d_)) : (((n_) - (d_)/2)/(d_)))
+#endif
+
+#ifndef UDIV_ROUND_CLOSEST
+#define UDIV_ROUND_CLOSEST(n_, d_) (\
+    (((n_) + (d_)/2)/(d_)))
+#endif
+
 
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

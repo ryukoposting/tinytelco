@@ -1,5 +1,6 @@
 #include "dtmf/detect.h"
 #include "utils/macros.h"
+#include <assert.h>
 
 
 /*      1209    1336    1477    1633
@@ -20,7 +21,7 @@ int dtmf_detect_digit(FFT const *fft, size_t const *bins, char *digit)
         '*', '0', '#', 'D'
     };
 
-    *digit = (char)-1;
+    *digit = '\0';
 
     // average amplitude across full spectrum
     float noise_floor = 0;

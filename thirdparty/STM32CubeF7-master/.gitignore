@@ -1,0 +1,11 @@
+Projects/
+Utilities/
+Middlewares/
+Documentation/
+
+Drivers/BSP
+Drivers/CMSIS/*
+!Drivers/CMSIS/Device
+
+package.xml
+sbom_cdx.json

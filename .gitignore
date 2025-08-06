@@ -1,0 +1,22 @@
+# Python venv
+.venv
+
+# VS Code
+.vscode
+
+# Miscellaneous local stuff
+.local
+
+# Build directories
+build
+
+# SEGGER stuff
+*.jlink
+*.jdebug
+*.jdebug.user
+
+# binary stuff
+*.out
+*.elf
+*.bin
+*.hex
