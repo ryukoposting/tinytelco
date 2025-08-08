@@ -3,6 +3,7 @@
 #include "stm32f7xx_hal.h"
 
 #define N_TONE_GENERATORS   3
+#define MULTIPLEXED_TONEGEN 1
 
 #define SINE_DMA_BUF_LEN    512         // higher = lower CPU usage, higher memory usage
 #define SINE_SCALE          255
