@@ -22,7 +22,7 @@ int main()
     linecard_init();
     trunk_init();
 
-    fprintf(stderr, "--- TelcoFW V2.0.0 ---\r\n");
+    fprintf(stderr, "--- tinytelco V2.0.0 ---\r\n");
 
     tonegen_set_tone(&tone_generators[0], TONE_DIAL);
     tonegen_set_tone(&tone_generators[1], TONE_OFF_HOOK);
