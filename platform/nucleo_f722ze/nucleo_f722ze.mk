@@ -40,8 +40,6 @@ CFLAGS+=\
   -mfpu=fpv5-sp-d16\
   -DNUCLEO_F722ZE\
   -DSTM32F722xx\
-  -DSINE_LUT_UPSCALE=1\
   --specs=nosys.specs\
   -static\
-  -lc\
-  -lm
+  -lc
