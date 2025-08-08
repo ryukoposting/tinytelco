@@ -18,7 +18,9 @@ C_SOURCES+=\
   $(wildcard src/tonegen/*.c)\
   $(wildcard src/sine/*.c)\
   $(wildcard src/dtmf/*.c)\
-  $(wildcard src/telco/*.c)\
+  $(wildcard src/trunk/*.c)\
+  $(wildcard src/ringer/*.c)\
+  $(wildcard src/linecard/*.c)\
   $(wildcard src/platform/$(PLATFORM)/*.c)\
   $(wildcard $(FREERTOS_PORTABLE)/*.c)\
   $(wildcard $(FREERTOS)/*.c)\
