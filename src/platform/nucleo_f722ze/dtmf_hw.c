@@ -298,7 +298,7 @@ static void dtmf_init_decoder_0(struct dtmf_decoder_hw *hw)
     HAL_StatusTypeDef status;
 
     __ADC1_CLK_ENABLE();
-    __GPIOA_CLK_ENABLE();
+    __GPIOC_CLK_ENABLE();
 
     hw->adc.Instance = ADC1;
     hw->dma.Instance = DMA2_Stream0;
@@ -308,15 +308,15 @@ static void dtmf_init_decoder_0(struct dtmf_decoder_hw *hw)
     status = HAL_ADC_Init(&hw->adc);
     assert(status == HAL_OK);
 
-    // PA3 => ADC1_IN3
-    HAL_GPIO_Init(GPIOA, &(GPIO_InitTypeDef) {
+    // PC3 => ADC1_IN13
+    HAL_GPIO_Init(GPIOC, &(GPIO_InitTypeDef) {
         .Pin = GPIO_PIN_3,
         .Mode = GPIO_MODE_ANALOG,
         .Pull = GPIO_NOPULL
     });
 
     status = HAL_ADC_ConfigChannel(&hw->adc, &(ADC_ChannelConfTypeDef) {
-        .Channel = ADC_CHANNEL_3,
+        .Channel = ADC_CHANNEL_13,
         .Rank = ADC_REGULAR_RANK_1,
         .SamplingTime = ADC_SAMPLETIME,
     });
