@@ -6,6 +6,7 @@
 
 #define N_DTMF_DECODERS         2
 #define N_ADC_SAMPLES           256
+#define MULTIPLEXED_DTMF        1
 
 
 struct dtmf_decoder_hw {
