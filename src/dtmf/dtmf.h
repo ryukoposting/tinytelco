@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #pragma once
 
 #include "utils/os.h"
@@ -41,3 +43,6 @@ void dtmf_end_vector_write(int n);
 void dtmf_platform_init(void);
 uint32_t dtmf_platform_get_capture_rate(void);
 uint32_t dtmf_platform_get_sample_rate(void);
+
+void dtmf_platform_attach(struct dtmf_decoder_hw *hw, int trunk_id);
+void dtmf_platform_detach(struct dtmf_decoder_hw *hw);

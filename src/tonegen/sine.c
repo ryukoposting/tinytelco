@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "tonegen/tonegen.h"
 
 #if SINE_CMSIS
@@ -10,6 +12,7 @@
 #endif
 
 #pragma GCC optimize("O3")
+
 
 #if SINE_CMSIS
 static float32_t sine_get_step(unsigned frequency)

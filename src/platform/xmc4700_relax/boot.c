@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "platform/platform.h"
 #include "SEGGER_RTT.h"
 #include "xmc_gpio.h"

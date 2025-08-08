@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include <stdio.h>
 #include <stdint.h>
 #include <inttypes.h>

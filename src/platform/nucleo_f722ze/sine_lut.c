@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "tonegen/tonegen.h"
 uint8_t sine_lut[SINE_LUT_SIZE] = {
  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  128,  128,  128,  128,  128,

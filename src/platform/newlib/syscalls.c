@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include <stdint.h>
 #include <errno.h>
 #include <unistd.h>
@@ -103,7 +105,7 @@ int _kill(int pid, int sig)
 
 void _exit(int status)
 {
-    SEGGER_RTT_printf(0, "FATAL ERROR (exit %d)\r\n", status);
+    SEGGER_RTT_printf(0, "FATAL ERROR (exit %d)\n", status);
     __disable_irq();
     __BKPT();
     while (1);

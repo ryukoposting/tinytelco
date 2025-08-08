@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #pragma once
 
 #include <stdint.h>
@@ -26,7 +28,11 @@
     (((n_) + (d_)/2)/(d_)))
 #endif
 
-
 #ifndef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
+#endif
+
+#ifndef STRINGIFY
+#define STRINGIFY_(x_)  # x_
+#define STRINGIFY(x_) STRINGIFY_(x_)
 #endif

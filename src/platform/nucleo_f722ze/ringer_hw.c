@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "ringer/ringer.h"
 #include "linecard/linecard.h"
 #include "utils/macros.h"

@@ -1,4 +1,5 @@
-
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "platform/platform.h"
 #include "tonegen/tonegen.h"
 #include "dtmf/dtmf.h"
@@ -6,6 +7,7 @@
 #include "linecard/linecard.h"
 #include "trunk/trunk.h"
 #include "utils/os.h"
+#include "utils/info.h"
 #include "fft.h"
 #include <stdint.h>
 #include <stdio.h>
@@ -16,13 +18,15 @@ int main()
 {
     platform_boot();
 
+    fprintf(stderr, "--- booting tinytelco "VERSION_STRING" ("BUILD_STRING")\n");
+    fprintf(stderr, "platform: "PLATFORM_STRING" ("VENDOR_STRING")\n");
+
     tonegen_init();
     dtmf_init();
     ringer_init();
     linecard_init();
     trunk_init();
 
-    fprintf(stderr, "--- tinytelco V2.0.0 ---\r\n");
 
     tonegen_set_tone(&tone_generators[0], TONE_DIAL);
     tonegen_set_tone(&tone_generators[1], TONE_OFF_HOOK);

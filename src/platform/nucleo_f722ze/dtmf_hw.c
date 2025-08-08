@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "dtmf/dtmf.h"
 #include "utils/macros.h"
 #include "utils/os.h"
@@ -174,7 +176,7 @@ static void dtmf_hw_process_conversion(int n, struct dtmf_decoder_hw *hw)
     float *vec = NULL;
     dtmf_begin_vector_write(n, pdMS_TO_TICKS(0), &vec);
     if (!vec) {
-        fprintf(stderr, "Failed to lock decoder FFT buffer %d\r\n", n);
+        fprintf(stderr, "Failed to lock decoder FFT buffer %d\n", n);
         return;
     }
 
@@ -405,8 +407,8 @@ void dtmf_platform_init()
         &dtmf_hw_thread_task_state
     );
 
-    fprintf(stderr, "capture rate=%"PRIu32"\r\n", dtmf_platform_get_capture_rate());
-    fprintf(stderr, "sample rate=%"PRIu32"\r\n", dtmf_platform_get_sample_rate());
+    fprintf(stderr, "capture rate=%"PRIu32"\n", dtmf_platform_get_capture_rate());
+    fprintf(stderr, "sample rate=%"PRIu32"\n", dtmf_platform_get_sample_rate());
 }
 
 

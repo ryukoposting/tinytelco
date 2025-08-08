@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "dtmf/detect.h"
 #include "utils/macros.h"
 #include <assert.h>
@@ -116,7 +118,7 @@ int dtmf_detect_digit(FFT const *fft, size_t const *bins, char *digit)
 
     *digit = dtmf_key_tbl[key_i];
 
-    // fprintf(stderr, "%u: %c lp=%.2f la=%.2f hp=%.2f ha=%.2f\r\n", chan, *digit,
+    // fprintf(stderr, "%u: %c lp=%.2f la=%.2f hp=%.2f ha=%.2f\n", chan, *digit,
     //     peaks[lower_peak], amplitudes[lower_peak] - noise_floor,
     //     peaks[upper_peak], amplitudes[upper_peak] - noise_floor);
 

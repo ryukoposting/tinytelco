@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #pragma once
 
 #include "tonegen/sine.h"
@@ -45,3 +47,5 @@ uint32_t tonegen_get_next(struct tone_generator *tg);
 void tonegen_platform_init(void);
 uint32_t tonegen_platform_get_clock_frequency(void); // in Hz
 void tonegen_platform_set_tone(struct tone_generator *tg);
+void tonegen_platform_attach(struct tone_generator_hw *hw, int trunk_id);
+void tonegen_platform_detach(struct tone_generator_hw *hw);

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "tonegen/tonegen.h"
 #include "stm32f7_ext.h"
 #include "stm32f7xx_hal.h"
@@ -6,7 +8,6 @@
 #include <assert.h>
 
 
-// #define TIMER_PRESCALER     2
 #define TIMER_PRESCALER     4
 #define TIMER_PERIOD        255
 

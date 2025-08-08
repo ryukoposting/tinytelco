@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2025 Evan Perry Grove
 #include "platform/platform.h"
 #include "stm32f7_ext.h"
 #include "utils/macros.h"
@@ -27,7 +29,7 @@ static void wdt_thread(void *unused)
 
     while (1) {
         HAL_IWDG_Refresh(&wdt);
-        fprintf(stderr, "WDT fed\r\n");
+        fprintf(stderr, "WDT fed\n");
         vTaskDelay(pdMS_TO_TICKS(3000));
     }
 }
@@ -103,7 +105,7 @@ void SysTick_Handler(void)
 
 void vApplicationStackOverflowHook(TaskHandle_t xTask, char * pcTaskName)
 {
-    fprintf(stderr, "Stack overflow in task %s (%p)\r\n",
+    fprintf(stderr, "Stack overflow in task %s (%p)\n",
         pcTaskName ? pcTaskName : "?",
         xTask);
     exit(-1);
