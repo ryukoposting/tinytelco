@@ -15,12 +15,13 @@ BUILD_DIR:=build
 
 C_SOURCES+=\
   $(wildcard src/*.c)\
-  $(wildcard src/tonegen/*.c)\
-  $(wildcard src/sine/*.c)\
   $(wildcard src/dtmf/*.c)\
-  $(wildcard src/trunk/*.c)\
-  $(wildcard src/ringer/*.c)\
+  $(wildcard src/info/*.c)\
   $(wildcard src/linecard/*.c)\
+  $(wildcard src/ringer/*.c)\
+  $(wildcard src/sine/*.c)\
+  $(wildcard src/tonegen/*.c)\
+  $(wildcard src/trunk/*.c)\
   $(wildcard src/platform/$(PLATFORM)/*.c)\
   $(wildcard $(FREERTOS_PORTABLE)/*.c)\
   $(wildcard $(FREERTOS)/*.c)\
@@ -55,6 +56,8 @@ APP_BIN:=$(BUILD_DIR)/$(OUTPUT_PREFIX)-$(PLATFORM).bin
 CFLAGS+=\
   -Wall -Wextra\
   -std=gnu11\
+  -ffunction-sections\
+  -fdata-sections\
   $(foreach inc,$(C_INCLUDES),-I$(inc))
 
 
@@ -65,6 +68,10 @@ BUILD_DIRS:=$(sort\
   $(foreach obj,$(C_OBJECTS),$(dir $(obj)))\
   $(foreach obj,$(S_OBJECTS),$(dir $(obj)))\
 )
+
+LDFLAGS+=\
+  -Wl,--print-memory-usage\
+  -Wl,--gc-sections
 
 build: $(APP_ELF) $(APP_HEX) $(APP_BIN)
 	$(info Done!)
@@ -79,7 +86,7 @@ $(APP_BIN): $(APP_ELF) | $(BUILD_DIRS)
 
 $(APP_ELF): $(C_OBJECTS) $(S_OBJECTS) $(LDSCRIPT) | $(BUILD_DIRS)
 	$(info Link: $(notdir $@))
-	@$(CC) -ffunction-sections -fdata-sections -Wl,--print-memory-usage -Wl,--gc-sections $(CFLAGS) -o $@ $(C_OBJECTS) $(S_OBJECTS) -T$(LDSCRIPT)
+	@$(CC) $(LDFLAGS) $(CFLAGS) -o $@ $(C_OBJECTS) $(S_OBJECTS) -T$(LDSCRIPT)
 
 
 $(C_OBJECTS) : $(BUILD_DIR)/%.o : %.c Makefile platform/$(PLATFORM)/$(PLATFORM).mk config.mk | $(BUILD_DIRS)
@@ -95,5 +102,8 @@ $(BUILD_DIRS):
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+check:
+	ruby scripts/check-copyright.rb src
 
 -include $(C_OBJECTS:%.o=%.d)
