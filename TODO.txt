@@ -1,1 +1,3 @@
 platform/newlib: Synchronize access to RTT
+misc: Investigate whether -ffunction-sections and -fdata-sections should be set on a per-platform basis
+trunk: Implement it
