@@ -89,7 +89,7 @@ header file. */
 #define vPortSVCHandler    SVC_Handler
 #define xPortPendSVHandler PendSV_Handler
 
-#if configUSE_TICKLESS_IDLE == 1 
+#if configUSE_TICKLESS_IDLE == 1
 #define configPRE_SLEEP_PROCESSING                        platform_pre_sleep
 #define configPOST_SLEEP_PROCESSING                       platform_post_sleep
 #endif
